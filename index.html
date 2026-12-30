@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KaporLab — Minimal Everyday & Custom T-Shirts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f4f2;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --fg: #111111;
+  --mute: #6b6b6b;
+  --stage: rgba(245, 245, 244, 0.88);
+  --line: rgba(17, 17, 17, 0.10);
+  --accent: #111111;
+  --accent-fg: #ffffff;
+  --pro: #15803d;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0f0f10;
+  --surface: rgba(24, 24, 27, 0.80);
+  --surface-solid: #18181b;
+  --fg: #f4f4f5;
+  --mute: #a1a1aa;
+  --stage: rgba(39, 39, 42, 0.88);
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #f4f4f5;
+  --accent-fg: #111111;
+  --pro: #4ade80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--fg);
+  font: 14px/1.6 Inter, system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+/* Layered 3D Wave Background */
+.bg-waves {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='1440' height='900' fill='%23ececec'/%3E%3Cpath d='M0,180 C240,80 480,320 760,210 C1040,100 1220,280 1440,160 L1440,900 L0,900 Z' fill='%23e2e2e2'/%3E%3Cpath d='M0,340 C260,220 520,470 840,330 C1120,200 1280,420 1440,310 L1440,900 L0,900 Z' fill='%23f5f5f5'/%3E%3Cpath d='M0,520 C300,390 580,660 920,490 C1180,360 1320,560 1440,480 L1440,900 L0,900 Z' fill='%23dadada'/%3E%3Cpath d='M0,700 C320,570 640,810 980,660 C1220,550 1340,720 1440,640 L1440,900 L0,900 Z' fill='%23fafafa'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+:root[data-theme="dark"] .bg-waves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='1440' height='900' fill='%23111113'/%3E%3Cpath d='M0,180 C240,80 480,320 760,210 C1040,100 1220,280 1440,160 L1440,900 L0,900 Z' fill='%2317171a'/%3E%3Cpath d='M0,340 C260,220 520,470 840,330 C1120,200 1280,420 1440,310 L1440,900 L0,900 Z' fill='%231c1c20'/%3E%3Cpath d='M0,520 C300,390 580,660 920,490 C1180,360 1320,560 1440,480 L1440,900 L0,900 Z' fill='%23131316'/%3E%3Cpath d='M0,700 C320,570 640,810 980,660 C1220,550 1340,720 1440,640 L1440,900 L0,900 Z' fill='%2319191d'/%3E%3C/svg%3E");
+}
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px 80px;
+}
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 12px;
+  z-index: 30;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--fg);
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+nav a {
+  text-decoration: none;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 500;
+}
+nav a:hover { color: var(--fg); }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity .15s, border-color .15s;
+}
+.btn:hover { border-color: var(--fg); }
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+.btn.primary:hover { opacity: 0.9; }
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--stage);
+  color: var(--mute);
+  border: 1px solid var(--line);
+}
+.badge.pro {
+  background: rgba(21, 128, 61, 0.14);
+  color: var(--pro);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+/* Hero */
+.hero {
+  padding: 48px 36px;
+  margin-bottom: 36px;
+}
+.hero h1 {
+  font-size: clamp(26px, 4vw, 44px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  max-width: 18em;
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+.hero-sub {
+  color: var(--mute);
+  font-size: 15px;
+  margin: 0 0 28px;
+}
+.hero-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.hero-cols h2 {
+  font-size: 12px;
+  color: var(--mute);
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+/* Section Headers */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 48px 0 18px;
+  flex-wrap: wrap;
+}
+.section-head h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.section-head p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 13px;
+}
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+.product-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  background: var(--stage);
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.stage svg {
+  width: 68%;
+  height: auto;
+  transition: fill .25s ease;
+}
+.product-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.product-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.product-top h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.price {
+  font-weight: 600;
+  font-size: 15px;
+}
+.desc {
+  margin: 0;
+  color: var(--mute);
+  font-size: 13px;
+}
+.meta-label {
+  font-size: 12px;
+  color: var(--mute);
+  margin: 4px 0 6px;
+}
+.swatches, .sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(128,128,128,0.45);
+  cursor: pointer;
+  padding: 0;
+}
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.size-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.size-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+.add-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+/* Custom Studio */
+.studio-wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+.studio-stage {
+  background: var(--stage);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.studio-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.studio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.control-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--mute);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-solid);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+}
+input[type="range"] { width: 100%; }
+.preset-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  color: var(--fg);
+  cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--fg); }
+/* Plans */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+.plan-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.plan-card.highlight {
+  border-color: var(--fg);
+  border-width: 1.5px;
+}
+.plan-price {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.plan-price span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mute);
+}
+.plan-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--mute);
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+}
+/* Drawers & Modals */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  display: none;
+  z-index: 60;
+}
+.backdrop.open { display: flex; }
+.backdrop.center { align-items: center; justify-content: center; padding: 16px; }
+.backdrop.right { justify-content: flex-end; }
+.drawer {
+  width: min(400px, 100vw);
+  height: 100%;
+  background: var(--surface-solid);
+  border-left: 1px solid var(--line);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+.modal {
+  width: min(440px, 100%);
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.cart-item {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  display: grid;
+  gap: 6px;
+}
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.tab-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--stage);
+  color: var(--fg);
+  border-color: var(--line);
+  font-weight: 500;
+}
+.status {
+  font-size: 12px;
+  color: var(--mute);
+  min-height: 1.2em;
+}
+footer {
+  margin-top: 64px;
+  padding: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mute);
+}
+@media (max-width: 820px) {
+  .studio-wrap { grid-template-columns: 1fr; }
+  nav { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="bg-waves" aria-hidden="true"></div>
+
+<div class="container">
+  <header class="card">
+    <a href="#" class="brand">KaporLab</a>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#studio">Custom Studio</a>
+      <a href="#plans">Plans</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn" id="themeToggle" aria-label="Toggle theme">Theme</button>
+      <button type="button" class="btn" id="authBtn">Login</button>
+      <button type="button" class="btn primary" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero card">
+    <h1>KaporLab makes everyday t-shirts with simple designs and soft cotton.</h1>
+    <p class="hero-sub">Based in Bangladesh. Ready-to-wear essentials from ৳450 to ৳750, plus a live Custom Studio.</p>
+    <div class="hero-cols">
+      <div>
+        <h2>Products</h2>
+        Plain tees · Oversized tees<br>Graphic streetwear · Custom orders
+      </div>
+      <div>
+        <h2>Sizes</h2>
+        S, M, L, XL, XXL
+      </div>
+      <div id="contact">
+        <h2>Contact</h2>
+        To order, add items to your cart or email:<br>
+        <a href="mailto:hello@kaporlab.com" style="color:inherit">hello@kaporlab.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <div class="section-head" id="products">
+    <div>
+      <h2>Collection</h2>
+      <p>Pick a color and size, then add directly to your cart.</p>
+    </div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+
+  <!-- Custom T-Shirt Designer Studio -->
+  <div class="section-head" id="studio">
+    <div>
+      <h2>Custom T-Shirt Studio</h2>
+      <p>Upload your image, add custom text, or pick a preset design. Drag artwork directly on the shirt.</p>
+    </div>
+    <span class="badge" id="studioPlanBadge">FREE MODE</span>
+  </div>
+  <section class="card studio-wrap">
+    <div class="studio-stage">
+      <canvas id="studioCanvas" width="800" height="600"></canvas>
+    </div>
+    <div class="studio-controls">
+      <div class="control-group">
+        <label>View</label>
+        <div class="row">
+          <button type="button" class="btn primary" id="viewFrontBtn">Front</button>
+          <button type="button" class="btn" id="viewBackBtn">Back <span class="badge pro" id="backLockBadge">PRO</span></button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Shirt Color</label>
+        <div class="swatches" id="studioColors"></div>
+      </div>
+
+      <div class="control-group">
+        <label>Preset Designs</label>
+        <div class="row" id="studioPresets"></div>
+      </div>
+
+      <div class="control-group">
+        <label for="imageUpload">Upload Image / Logo</label>
+        <input type="file" id="imageUpload" accept="image/*" style="font-size:12px">
+      </div>
+
+      <div class="control-group">
+        <label for="customTextInput">Custom Text</label>
+        <div class="row" style="flex-wrap:nowrap">
+          <input type="text" id="customTextInput" placeholder="e.g., STAY COOL">
+          <input type="color" id="customTextColor" value="#111111" style="width:42px;height:36px;border:none;background:none;cursor:pointer">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Artwork Scale (<span id="scaleVal">100</span>%)</label>
+        <input type="range" id="artScale" min="30" max="200" value="100">
+      </div>
+
+      <div class="control-group">
+        <label>Artwork Rotation (<span id="rotVal">0</span>°)</label>
+        <input type="range" id="artRotate" min="-180" max="180" value="0">
+      </div>
+
+      <div class="control-group">
+        <label>Size</label>
+        <div class="sizes" id="studioSizes"></div>
+      </div>
+
+      <div class="row">
+        <button type="button" class="btn primary" id="addCustomToCart" style="flex:1">Add Custom Tee — ৳650</button>
+        <button type="button" class="btn" id="downloadPreview">Download PNG</button>
+        <button type="button" class="btn" id="clearArtBtn">Clear</button>
+      </div>
+      <div class="status" id="studioStatus"></div>
+    </div>
+  </section>
+
+  <!-- Membership Plans -->
+  <div class="section-head" id="plans">
+    <div>
+      <h2>Membership Plans</h2>
+      <p>Start free or unlock Pro features in the Custom Studio.</p>
+    </div>
+  </div>
+  <section class="plans-grid">
+    <div class="card plan-card">
+      <div>
+        <span class="badge">STARTER</span>
+        <h3 style="margin:8px 0 4px;font-size:20px">Free Plan</h3>
+        <div class="plan-price">৳0<span> / month</span></div>
+      </div>
+      <ul class="plan-list">
+        <li>Front view Custom Studio</li>
+        <li>Standard colors (White, Black, Sand)</li>
+        <li>1 image upload & custom text</li>
+        <li>Watermarked PNG preview download</li>
+      </ul>
+      <button type="button" class="btn" id="selectFreeBtn" style="margin-top:auto">Current / Free</button>
+    </div>
+
+    <div class="card plan-card highlight">
+      <div>
+        <span class="badge pro">PREMIUM STUDIO</span>
+        <h3 style="margin:8px 0 4px;font-size:20px">Premium Plan</h3>
+        <div class="plan-price">৳299<span> / month</span></div>
+        <div style="font-size:12px;color:var(--mute)">or ৳2,999 / year (Save 16%)</div>
+      </div>
+      <ul class="plan-list">
+        <li>Front & Back view unlocked</li>
+        <li>All Pro colors (Green, Olive, Lime, Blue, Red, Charcoal)</li>
+        <li>Unlimited uploads & preset graphics</li>
+        <li>Watermark-free high-res PNG downloads</li>
+        <li>Automatic 10% discount on Custom Tees in cart</li>
+      </ul>
+      <button type="button" class="btn primary" id="upgradeBtn" style="margin-top:auto">Upgrade to Premium</button>
+    </div>
+  </section>
+
+  <footer class="card">
+    © 2026 KaporLab · Minimal Everyday & Custom T-Shirts · Bangladesh · <a href="mailto:hello@kaporlab.com" style="color:inherit">hello@kaporlab.com</a>
+  </footer>
+</div>
+
+<!-- Shopping Cart Drawer -->
+<aside class="backdrop right" id="cartBackdrop" aria-hidden="true">
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="head-row">
+      <strong>Your Cart</strong>
+      <button type="button" class="btn" id="closeCart">Close</button>
+    </div>
+    <div id="cartItems" style="display:grid;gap:12px"></div>
+    <div style="margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px">
+      <div style="display:flex;justify-content:space-between;font-size:13px">
+        <span style="color:var(--mute)">Subtotal</span>
+        <span id="cartSubtotal">৳0</span>
+      </div>
+      <div id="discountRow" style="display:none;justify-content:space-between;font-size:13px;color:var(--pro)">
+        <span>Premium Discount (10% on Custom)</span>
+        <span id="cartDiscount">-৳0</span>
+      </div>
+      <div style="display:grid;gap:6px">
+        <label style="font-size:12px;color:var(--mute)">Delivery Zone</label>
+        <select id="deliveryZone">
+          <option value="60">Inside Dhaka — ৳60</option>
+          <option value="120">Outside Dhaka — ৳120</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px">
+        <span>Total</span>
+        <span id="cartTotal">৳0</span>
+      </div>
+      <input type="text" id="customerName" placeholder="Your name">
+      <input type="tel" id="customerPhone" placeholder="Phone & delivery address">
+      <button type="button" class="btn primary" id="copyOrderBtn">Copy Order Summary</button>
+      <a class="btn" id="emailOrderBtn" href="mailto:hello@kaporlab.com">Send Order via Email</a>
+      <div class="status" id="cartStatus"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- Auth / Account Modal -->
+<div class="backdrop center" id="authBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Account">
+    <div class="head-row">
+      <strong id="authModalTitle">Account</strong>
+      <button type="button" class="btn" id="closeAuth">Close</button>
+    </div>
+
+    <div id="authFormsView">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLogin">Login</button>
+        <button type="button" class="tab-btn" id="tabSignup">Create Account</button>
+      </div>
+      <form id="authForm" style="display:grid;gap:12px;margin-top:14px">
+        <div id="nameFieldWrap" style="display:none">
+          <input type="text" id="authName" placeholder="Full Name">
+        </div>
+        <input type="email" id="authEmail" placeholder="Email Address" required>
+        <input type="password" id="authPassword" placeholder="Password" required>
+        <button type="submit" class="btn primary" id="authSubmitBtn">Login</button>
+        <div class="status" id="authStatus"></div>
+      </form>
+    </div>
+
+    <div id="accountProfileView" style="display:none;gap:12px;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong id="profileName"></strong>
+          <div style="font-size:12px;color:var(--mute)" id="profileEmail"></div>
+        </div>
+        <span class="badge" id="profilePlanBadge">FREE</span>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:12px">
+        <strong style="font-size:13px">Order History</strong>
+        <div id="orderHistoryList" style="font-size:12px;color:var(--mute);margin-top:6px">No orders yet.</div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn primary" id="profileUpgradeBtn" style="flex:1">Upgrade to Premium</button>
+        <button type="button" class="btn" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Demo Upgrade Checkout Modal -->
+<div class="backdrop center" id="upgradeBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Upgrade to Premium">
+    <div class="head-row">
+      <strong>Upgrade to Premium</strong>
+      <button type="button" class="btn" id="closeUpgrade">Close</button>
+    </div>
+    <p style="margin:0;font-size:13px;color:var(--mute)">Select a payment method (demo checkout — no real charge).</p>
+    <div class="row">
+      <button type="button" class="btn primary" data-pay="bKash">bKash</button>
+      <button type="button" class="btn" data-pay="Nagad">Nagad</button>
+      <button type="button" class="btn" data-pay="Card">Card</button>
+    </div>
+    <select id="billingCycle">
+      <option value="monthly">Monthly — ৳299 / month</option>
+      <option value="yearly">Yearly — ৳2,999 / year</option>
+    </select>
+    <button type="button" class="btn primary" id="confirmUpgradeBtn">Activate Premium Demo</button>
+    <div class="status" id="upgradeStatus"></div>
+  </div>
+</div>
+
+<script>
+const ORDER_EMAIL = 'hello@kaporlab.com';
+const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
+const colors = {
+  White: '#fafafa',
+  Black: '#1b1b1b',
+  Sand: '#cdb995',
+  Green: '#2f5d46',
+  'Forest Green': '#1e3a2f',
+  Olive: '#5c6443',
+  Lime: '#9ee02a',
+  Charcoal: '#2e2f33',
+  Blue: '#2b4a7e',
+  Red: '#b8362f'
+};
+const freeColors = ['White', 'Black', 'Sand'];
+
+const products = [
+  { id: 'classic', name: 'Classic Tee', desc: 'A regular fit for daily wear.', price: 450, colors: ['White', 'Black', 'Sand'], print: '' },
+  { id: 'oversized', name: 'Oversized Tee', desc: 'A loose fit with dropped shoulders.', price: 650, colors: ['Black', 'Green', 'Blue'], print: '' },
+  { id: 'social-introvert', name: 'Social Introvert Tee', desc: 'Bold green & white streetwear typography print.', price: 750, colors: ['Black', 'Charcoal', 'White'], print: 'SOCIAL
+INTRO
+VERT', printColor: '#4ade80' },
+  { id: 'olive-drift', name: 'Olive Drift Tee', desc: 'Minimal smiley emblem with clean urban vibe.', price: 650, colors: ['Olive', 'Sand', 'Black'], print: 'OLIVE
+DRIFT', printColor: '#f4f4f2' },
+  { id: 'stay-cool', name: 'Stay Cool Tee', desc: 'Vibrant street-art inspired graphic tee.', price: 690, colors: ['Lime', 'White', 'Black'], print: 'STAY
+COOL', printColor: '#111111' },
+  { id: 'hope-urban', name: 'Hope Urban Tee', desc: 'Clean chest & back HOPE typography.', price: 620, colors: ['Charcoal', 'Black', 'Sand'], print: 'HOPE', printColor: '#f4f4f2' },
+  { id: 'chill-everyday', name: 'Chill Everyday Tee', desc: 'Deep forest green oversized vintage print.', price: 720, colors: ['Forest Green', 'Green', 'Black'], print: 'CHILL
+EVERYDAY', printColor: '#e5e7eb' }
+];
+
+const formatBDT = n => `৳${Number(n).toLocaleString('en-US')}`;
+const isLightHex = hex => {
+  const c = hex.replace('#', '');
+  const r = parseInt(c.substr(0, 2), 16), g = parseInt(c.substr(2, 2), 16), b = parseInt(c.substr(4, 2), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000 > 155;
+};
+
+/* State */
+let users = JSON.parse(localStorage.getItem('kaporlab_users') || '[]');
+let currentUser = JSON.parse(localStorage.getItem('kaporlab_current_user') || 'null');
+let cart = JSON.parse(localStorage.getItem('kaporlab_cart') || '[]');
+const isPro = () => currentUser && currentUser.plan === 'premium';
+
+const saveUsers = () => localStorage.setItem('kaporlab_users', JSON.stringify(users));
+const saveCurrentUser = () => localStorage.setItem('kaporlab_current_user', JSON.stringify(currentUser));
+const saveCart = () => localStorage.setItem('kaporlab_cart', JSON.stringify(cart));
+
+/* Theme Toggle */
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.onclick = () => {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  drawStudio();
+};
+
+/* Render Products */
+const productGrid = document.getElementById('productGrid');
+products.forEach(p => {
+  let selColor = p.colors[0];
+  let selSize = 'M';
+  const card = document.createElement('article');
+  card.className = 'card product-card';
+
+  const getPrintSVG = () => {
+    if (!p.print) return '';
+    const ink = p.printColor && !(selColor === 'White' && isLightHex(p.printColor)) ? p.printColor : (isLightHex(colors[selColor]) ? '#111111' : '#f4f4f2');
+    const lines = p.print.split('\n');
+    const yStart = 50 - (lines.length - 1) * 5;
+    return lines.map((line, i) => `<text x="50" y="${yStart + i * 9}" text-anchor="middle" fill="${ink}" font-family="Inter,sans-serif" font-weight="800" font-size="8.2" letter-spacing="0.06em">${line}</text>`).join('');
+  };
+
+  card.innerHTML = `
+    <div class="stage">
+      <svg viewBox="0 0 100 90" role="img" aria-label="${p.name}">
+        <path class="tee-path" d="M35 5Q50 18 65 5L95 20L85 40L73 35V86H27V35L15 40L5 20Z" fill="${colors[selColor]}" stroke="rgba(128,128,128,0.45)" stroke-width="1"/>
+        <g class="tee-print">${getPrintSVG()}</g>
+      </svg>
+    </div>
+    <div class="product-body">
+      <div class="product-top">
+        <h3>${p.name}</h3>
+        <span class="price">${formatBDT(p.price)}</span>
+      </div>
+      <p class="desc">${p.desc}</p>
+      <div class="meta-label">Color: <span class="c-name">${selColor}</span></div>
+      <div class="swatches"></div>
+      <div class="meta-label">Size: <span class="s-name">${selSize}</span></div>
+      <div class="sizes"></div>
+      <button type="button" class="btn primary add-btn">Add to Cart</button>
+    </div>
+  `;
+
+  const teePath = card.querySelector('.tee-path');
+  const teePrint = card.querySelector('.tee-print');
+  const cName = card.querySelector('.c-name');
+  const sName = card.querySelector('.s-name');
+  const swatchesEl = card.querySelector('.swatches');
+  const sizesEl = card.querySelector('.sizes');
+
+  p.colors.forEach((c, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch';
+    b.style.background = colors[c];
+    b.title = c;
+    b.setAttribute('aria-pressed', String(idx === 0));
+    b.onclick = () => {
+      selColor = c;
+      teePath.setAttribute('fill', colors[c]);
+      teePrint.innerHTML = getPrintSVG();
+      cName.textContent = c;
+      swatchesEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    };
+    swatchesEl.append(b);
+  });
+
+  sizes.forEach(sz => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'size-btn';
+    b.textContent = sz;
+    b.setAttribute('aria-pressed', String(sz === selSize));
+    b.onclick = () => {
+      selSize = sz;
+      sName.textContent = sz;
+      sizesEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    };
+    sizesEl.append(b);
+  });
+
+  card.querySelector('.add-btn').onclick = () => {
+    const existing = cart.find(i => i.id === p.id && i.color === selColor && i.size === selSize && !i.custom);
+    if (existing) existing.qty++;
+    else cart.push({ id: p.id, name: p.name, price: p.price, color: selColor, size: selSize, qty: 1, custom: false });
+    saveCart();
+    renderCart();
+    openCart();
+  };
+
+  productGrid.append(card);
+});
+
+/* Custom T-Shirt Studio */
+const canvas = document.getElementById('studioCanvas');
+const ctx = canvas.getContext('2d');
+let studioState = {
+  view: 'front',
+  color: 'White',
+  size: 'M',
+  text: '',
+  textColor: '#111111',
+  img: null,
+  x: 400,
+  y: 290,
+  scale: 1,
+  rotate: 0,
+  dragging: false,
+  dragOffsetX: 0,
+  dragOffsetY: 0
+};
+
+function drawStudio(includeWatermark = false) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // T-Shirt Silhouette
+  ctx.save();
+  ctx.translate(400, 300);
+  ctx.scale(5.4, 5.4);
+  ctx.beginPath();
+  if (studioState.view === 'front') {
+    ctx.moveTo(-15, -40);
+    ctx.quadraticCurveTo(0, -28, 15, -40);
+  } else {
+    ctx.moveTo(-15, -40);
+    ctx.quadraticCurveTo(0, -35, 15, -40);
+  }
+  ctx.lineTo(45, -25);
+  ctx.lineTo(35, -5);
+  ctx.lineTo(23, -10);
+  ctx.lineTo(23, 42);
+  ctx.lineTo(-23, 42);
+  ctx.lineTo(-23, -10);
+  ctx.lineTo(-35, -5);
+  ctx.lineTo(-45, -25);
+  ctx.closePath();
+  ctx.fillStyle = colors[studioState.color];
+  ctx.fill();
+  ctx.lineWidth = 0.8;
+  ctx.strokeStyle = 'rgba(128,128,128,0.5)';
+  ctx.stroke();
+  ctx.restore();
+
+  // Artwork (Image or Text)
+  ctx.save();
+  ctx.translate(studioState.x, studioState.y);
+  ctx.rotate((studioState.rotate * Math.PI) / 180);
+  ctx.scale(studioState.scale, studioState.scale);
+
+  if (studioState.img) {
+    const maxW = 160;
+    const ratio = studioState.img.height / studioState.img.width;
+    const w = maxW;
+    const h = maxW * ratio;
+    ctx.drawImage(studioState.img, -w / 2, -h / 2, w, h);
+  }
+  if (studioState.text) {
+    ctx.fillStyle = studioState.textColor;
+    ctx.font = '700 32px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const lines = studioState.text.split('\n');
+    const offset = studioState.img ? 95 : 0;
+    lines.forEach((line, i) => ctx.fillText(line, 0, offset + i * 36 - ((lines.length - 1) * 18)));
+  }
+  ctx.restore();
+
+  if (includeWatermark && !isPro()) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(128,128,128,0.55)';
+    ctx.font = '600 18px Inter, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('KaporLab Free', canvas.width - 24, canvas.height - 20);
+    ctx.restore();
+  }
+}
+
+// Studio Controls
+const studioColorsEl = document.getElementById('studioColors');
+Object.keys(colors).forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'swatch';
+  b.style.background = colors[c];
+  b.title = freeColors.includes(c) ? c : `${c} (Pro)`;
+  b.setAttribute('aria-pressed', String(c === studioState.color));
+  b.onclick = () => {
+    if (!freeColors.includes(c) && !isPro()) {
+      document.getElementById('studioStatus').textContent = `${c} requires a Premium plan.`;
+      openUpgradeModal();
+      return;
+    }
+    studioState.color = c;
+    studioColorsEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.getElementById('studioStatus').textContent = '';
+    drawStudio();
+  };
+  studioColorsEl.append(b);
+});
+
+const studioSizesEl = document.getElementById('studioSizes');
+sizes.forEach(sz => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'size-btn';
+  b.textContent = sz;
+  b.setAttribute('aria-pressed', String(sz === studioState.size));
+  b.onclick = () => {
+    studioState.size = sz;
+    studioSizesEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  };
+  studioSizesEl.append(b);
+});
+
+const studioPresetsEl = document.getElementById('studioPresets');
+['SOCIAL INTROVERT', 'OLIVE DRIFT', 'STAY COOL', 'HOPE', 'CHILL EVERYDAY'].forEach(label => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'preset-btn';
+  b.textContent = label;
+  b.onclick = () => {
+    studioState.text = label;
+    document.getElementById('customTextInput').value = label;
+    drawStudio();
+  };
+  studioPresetsEl.append(b);
+});
+
+document.getElementById('viewFrontBtn').onclick = () => {
+  studioState.view = 'front';
+  document.getElementById('viewFrontBtn').classList.add('primary');
+  document.getElementById('viewBackBtn').classList.remove('primary');
+  drawStudio();
+};
+document.getElementById('viewBackBtn').onclick = () => {
+  if (!isPro()) {
+    document.getElementById('studioStatus').textContent = 'Back view requires a Premium plan.';
+    openUpgradeModal();
+    return;
+  }
+  studioState.view = 'back';
+  document.getElementById('viewBackBtn').classList.add('primary');
+  document.getElementById('viewFrontBtn').classList.remove('primary');
+  drawStudio();
+};
+
+document.getElementById('imageUpload').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => { studioState.img = img; drawStudio(); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+};
+
+document.getElementById('customTextInput').oninput = e => { studioState.text = e.target.value; drawStudio(); };
+document.getElementById('customTextColor').oninput = e => { studioState.textColor = e.target.value; drawStudio(); };
+document.getElementById('artScale').oninput = e => {
+  studioState.scale = e.target.value / 100;
+  document.getElementById('scaleVal').textContent = e.target.value;
+  drawStudio();
+};
+document.getElementById('artRotate').oninput = e => {
+  studioState.rotate = Number(e.target.value);
+  document.getElementById('rotVal').textContent = e.target.value;
+  drawStudio();
+};
+document.getElementById('clearArtBtn').onclick = () => {
+  studioState.img = null;
+  studioState.text = '';
+  document.getElementById('customTextInput').value = '';
+  document.getElementById('imageUpload').value = '';
+  studioState.x = 400; studioState.y = 290; studioState.scale = 1; studioState.rotate = 0;
+  document.getElementById('artScale').value = 100; document.getElementById('scaleVal').textContent = '100';
+  document.getElementById('artRotate').value = 0; document.getElementById('rotVal').textContent = '0';
+  drawStudio();
+};
+
+// Dragging on Canvas
+const getCanvasPos = e => {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: (clientX - rect.left) * (canvas.width / rect.width),
+    y: (clientY - rect.top) * (canvas.height / rect.height)
+  };
+};
+canvas.addEventListener('mousedown', e => {
+  const p = getCanvasPos(e);
+  studioState.dragging = true;
+  studioState.dragOffsetX = p.x - studioState.x;
+  studioState.dragOffsetY = p.y - studioState.y;
+});
+window.addEventListener('mousemove', e => {
+  if (!studioState.dragging) return;
+  const p = getCanvasPos(e);
+  studioState.x = p.x - studioState.dragOffsetX;
+  studioState.y = p.y - studioState.dragOffsetY;
+  drawStudio();
+});
+window.addEventListener('mouseup', () => studioState.dragging = false);
+canvas.addEventListener('touchstart', e => {
+  const p = getCanvasPos(e);
+  studioState.dragging = true;
+  studioState.dragOffsetX = p.x - studioState.x;
+  studioState.dragOffsetY = p.y - studioState.y;
+}, { passive: true });
+canvas.addEventListener('touchmove', e => {
+  if (!studioState.dragging) return;
+  const p = getCanvasPos(e);
+  studioState.x = p.x - studioState.dragOffsetX;
+  studioState.y = p.y - studioState.dragOffsetY;
+  drawStudio();
+}, { passive: true });
+canvas.addEventListener('touchend', () => studioState.dragging = false);
+
+document.getElementById('downloadPreview').onclick = () => {
+  drawStudio(true);
+  const a = document.createElement('a');
+  a.download = `kaporlab-custom-${studioState.color.toLowerCase()}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  drawStudio(false);
+};
+
+document.getElementById('addCustomToCart').onclick = () => {
+  const label = `Custom Tee (${studioState.view === 'front' ? 'Front' : 'Back'})`;
+  cart.push({
+    id: 'custom-' + Date.now(),
+    name: label,
+    price: 650,
+    color: studioState.color,
+    size: studioState.size,
+    qty: 1,
+    custom: true,
+    note: studioState.text ? `Text: "${studioState.text}"` : (studioState.img ? 'Custom image upload' : 'Blank custom')
+  });
+  saveCart();
+  renderCart();
+  openCart();
+};
+
+/* Cart Logic */
+const cartBackdrop = document.getElementById('cartBackdrop');
+const openCart = () => { cartBackdrop.classList.add('open'); cartBackdrop.setAttribute('aria-hidden', 'false'); };
+const closeCart = () => { cartBackdrop.classList.remove('open'); cartBackdrop.setAttribute('aria-hidden', 'true'); };
+document.getElementById('openCart').onclick = openCart;
+document.getElementById('closeCart').onclick = closeCart;
+cartBackdrop.onclick = e => { if (e.target === cartBackdrop) closeCart(); };
+
+function getOrderSummary() {
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const customSubtotal = cart.filter(i => i.custom).reduce((s, i) => s + i.price * i.qty, 0);
+  const discount = isPro() ? Math.round(customSubtotal * 0.10) : 0;
+  const delivery = cart.length ? Number(document.getElementById('deliveryZone').value) : 0;
+  const total = subtotal - discount + delivery;
+  const name = document.getElementById('customerName').value.trim();
+  const phone = document.getElementById('customerPhone').value.trim();
+  const lines = cart.map(i => `- ${i.name} (${i.color}, ${i.size}) x${i.qty} = ${formatBDT(i.price * i.qty)}${i.note ? ' [' + i.note + ']' : ''}`);
+  const text = [
+    'KaporLab Order:',
+    ...lines,
+    `Subtotal: ${formatBDT(subtotal)}`,
+    discount ? `Premium Discount (10%): -${formatBDT(discount)}` : null,
+    `Delivery: ${formatBDT(delivery)}`,
+    `Total: ${formatBDT(total)}`,
+    name ? `Name: ${name}` : null,
+    phone ? `Phone/Address: ${phone}` : null
+  ].filter(Boolean).join('\n');
+  return { subtotal, discount, delivery, total, text };
+}
+
+function renderCart() {
+  const itemsEl = document.getElementById('cartItems');
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const { subtotal, discount, total, text } = getOrderSummary();
+
+  document.getElementById('cartSubtotal').textContent = formatBDT(subtotal);
+  const discRow = document.getElementById('discountRow');
+  discRow.style.display = discount > 0 ? 'flex' : 'none';
+  document.getElementById('cartDiscount').textContent = `-${formatBDT(discount)}`;
+  document.getElementById('cartTotal').textContent = formatBDT(total);
+
+  if (!cart.length) {
+    itemsEl.innerHTML = '<p style="color:var(--mute);margin:8px 0">Your cart is empty.</p>';
+    document.getElementById('emailOrderBtn').href = `mailto:${ORDER_EMAIL}`;
+    return;
+  }
+
+  itemsEl.innerHTML = '';
+  cart.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;gap:8px">
+        <strong>${item.name}</strong>
+        <span>${formatBDT(item.price * item.qty)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:12px">
+        <span>${item.color} · ${item.size}</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="qty-btn">−</button>
+          <span>${item.qty}</span>
+          <button type="button" class="qty-btn">+</button>
+          <button type="button" class="qty-btn">×</button>
+        </div>
+      </div>
+    `;
+    const [dec, inc, rem] = div.querySelectorAll('button');
+    dec.onclick = () => { item.qty > 1 ? item.qty-- : cart.splice(idx, 1); saveCart(); renderCart(); };
+    inc.onclick = () => { item.qty++; saveCart(); renderCart(); };
+    rem.onclick = () => { cart.splice(idx, 1); saveCart(); renderCart(); };
+    itemsEl.append(div);
+  });
+
+  document.getElementById('emailOrderBtn').href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent('KaporLab Order')}&body=${encodeURIComponent(text)}`;
+}
+
+document.getElementById('deliveryZone').onchange = renderCart;
+document.getElementById('customerName').oninput = renderCart;
+document.getElementById('customerPhone').oninput = renderCart;
+document.getElementById('copyOrderBtn').onclick = async () => {
+  if (!cart.length) return;
+  const { text, total } = getOrderSummary();
+  if (currentUser) {
+    currentUser.orders = currentUser.orders || [];
+    currentUser.orders.unshift({ date: new Date().toLocaleDateString('en-US'), total, items: cart.length });
+    const u = users.find(x => x.email === currentUser.email);
+    if (u) u.orders = currentUser.orders;
+    saveUsers(); saveCurrentUser();
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById('cartStatus').textContent = 'Order summary copied!';
+  } catch {
+    document.getElementById('cartStatus').textContent = 'Use "Send Order via Email" below.';
+  }
+};
+
+/* Auth & Plans UI */
+const authBackdrop = document.getElementById('authBackdrop');
+const upgradeBackdrop = document.getElementById('upgradeBackdrop');
+let authMode = 'login';
+
+function refreshAuthUI() {
+  const authBtn = document.getElementById('authBtn');
+  const badge = document.getElementById('studioPlanBadge');
+  const backBadge = document.getElementById('backLockBadge');
+  if (currentUser) {
+    const first = currentUser.name.split(' ')[0];
+    authBtn.innerHTML = `${first} <span class="badge ${isPro() ? 'pro' : ''}">${isPro() ? 'PRO' : 'FREE'}</span>`;
+    badge.textContent = isPro() ? 'PREMIUM STUDIO' : 'FREE MODE';
+    badge.className = `badge ${isPro() ? 'pro' : ''}`;
+    backBadge.style.display = isPro() ? 'none' : 'inline-block';
+  } else {
+    authBtn.textContent = 'Login';
+    badge.textContent = 'FREE MODE';
+    badge.className = 'badge';
+    backBadge.style.display = 'inline-block';
+  }
+  renderCart();
+}
+
+const openAuth = () => {
+  authBackdrop.classList.add('open');
+  const formsView = document.getElementById('authFormsView');
+  const profView = document.getElementById('accountProfileView');
+  if (currentUser) {
+    formsView.style.display = 'none';
+    profView.style.display = 'flex';
+    document.getElementById('profileName').textContent = currentUser.name;
+    document.getElementById('profileEmail').textContent = currentUser.email;
+    const pBadge = document.getElementById('profilePlanBadge');
+    pBadge.textContent = isPro() ? 'PRO' : 'FREE';
+    pBadge.className = `badge ${isPro() ? 'pro' : ''}`;
+    document.getElementById('profileUpgradeBtn').style.display = isPro() ? 'none' : 'inline-flex';
+    const hist = document.getElementById('orderHistoryList');
+    hist.innerHTML = (currentUser.orders && currentUser.orders.length)
+      ? currentUser.orders.map(o => `<div>${o.date} — ${o.items} item(s) — ${formatBDT(o.total)}</div>`).join('')
+      : 'No orders yet.';
+  } else {
+    formsView.style.display = 'block';
+    profView.style.display = 'none';
+  }
+};
+const closeAuth = () => authBackdrop.classList.remove('open');
+document.getElementById('authBtn').onclick = openAuth;
+document.getElementById('closeAuth').onclick = closeAuth;
+authBackdrop.onclick = e => { if (e.target === authBackdrop) closeAuth(); };
+
+document.getElementById('tabLogin').onclick = () => {
+  authMode = 'login';
+  document.getElementById('tabLogin').classList.add('active');
+  document.getElementById('tabSignup').classList.remove('active');
+  document.getElementById('nameFieldWrap').style.display = 'none';
+  document.getElementById('authSubmitBtn').textContent = 'Login';
+};
+document.getElementById('tabSignup').onclick = () => {
+  authMode = 'signup';
+  document.getElementById('tabSignup').classList.add('active');
+  document.getElementById('tabLogin').classList.remove('active');
+  document.getElementById('nameFieldWrap').style.display = 'block';
+  document.getElementById('authSubmitBtn').textContent = 'Create Account';
+};
+
+document.getElementById('authForm').onsubmit = e => {
+  e.preventDefault();
+  const email = document.getElementById('authEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('authPassword').value;
+  const name = document.getElementById('authName').value.trim() || email.split('@')[0];
+  const status = document.getElementById('authStatus');
+
+  if (authMode === 'signup') {
+    if (users.find(u => u.email === email)) { status.textContent = 'Account already exists. Please log in.'; return; }
+    const u = { name, email, pass, plan: 'free', orders: [] };
+    users.push(u);
+    currentUser = u;
+    saveUsers(); saveCurrentUser();
+    refreshAuthUI(); closeAuth();
+  } else {
+    const u = users.find(x => x.email === email && x.pass === pass);
+    if (!u) { status.textContent = 'Invalid email or password.'; return; }
+    currentUser = u;
+    saveCurrentUser();
+    refreshAuthUI(); closeAuth();
+  }
+};
+
+document.getElementById('logoutBtn').onclick = () => {
+  currentUser = null;
+  saveCurrentUser();
+  refreshAuthUI();
+  closeAuth();
+};
+
+const openUpgradeModal = () => {
+  if (!currentUser) { openAuth(); return; }
+  upgradeBackdrop.classList.add('open');
+};
+document.getElementById('upgradeBtn').onclick = openUpgradeModal;
+document.getElementById('profileUpgradeBtn').onclick = () => { closeAuth(); openUpgradeModal(); };
+document.getElementById('closeUpgrade').onclick = () => upgradeBackdrop.classList.remove('open');
+upgradeBackdrop.onclick = e => { if (e.target === upgradeBackdrop) upgradeBackdrop.classList.remove('open'); };
+
+document.getElementById('confirmUpgradeBtn').onclick = () => {
+  if (!currentUser) return;
+  currentUser.plan = 'premium';
+  const u = users.find(x => x.email === currentUser.email);
+  if (u) u.plan = 'premium';
+  saveUsers(); saveCurrentUser();
+  refreshAuthUI();
+  upgradeBackdrop.classList.remove('open');
+  document.getElementById('studioStatus').textContent = 'Premium activated! All Pro colors, Back view & 10% cart discount unlocked.';
+};
+
+/* Init */
+drawStudio();
+refreshAuthUI();
+</script>
+</body>
+</html>
